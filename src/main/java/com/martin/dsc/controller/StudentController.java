@@ -4,7 +4,6 @@ import com.martin.dsc.model.Student;
 import com.martin.dsc.model.StudentModel;
 import com.martin.dsc.view.AddStudentView;
 import com.martin.dsc.view.MainView;
-
 import javax.swing.*;
 import java.util.List;
 import java.util.Optional;
