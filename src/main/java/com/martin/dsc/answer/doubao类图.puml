@@ -1,0 +1,88 @@
+@startuml
+title 学生信息管理系统MVC类图
+
+' 模型层
+class Student {
+  - studentId: String
+  - name: String
+  - age: int
+  - major: String
+  - photoPath: String
+  - profilePath: String
+  + getStudentId(): String
+  + getName(): String
+  + setName(String): void
+  + getAge(): int
+  + setAge(int): void
+  + getMajor(): String
+  + setMajor(String): void
+  + getPhotoPath(): String
+  + setPhotoPath(String): void
+  + getProfilePath(): String
+  + setProfilePath(String): void
+}
+
+class StudentModel {
+  - students: List<Student>
+  + addStudent(Student): boolean
+  + getAllStudents(): List<Student>
+  + getStudentById(String): Optional<Student>
+  + deleteStudent(String): boolean
+  + updateStudent(String, String, int, String, String, String): boolean
+}
+
+' 视图层
+class MainView {
+  - controller: StudentController
+  - studentTable: JTable
+  - tableModel: DefaultTableModel
+  - photoLabel: JLabel
+  - detailArea: JTextArea
+  - profileArea: JTextArea
+  + updateStudentList(List<Student>): void
+  + handleSelectionChange(ListSelectionEvent): void
+}
+
+class AddStudentView {
+  - controller: StudentController
+  - idField: JTextField
+  - nameField: JTextField
+  - ageField: JTextField
+  - majorField: JTextField
+  - photoPathField: JTextField
+  - profilePathField: JTextField
+  + setStudentData(Student): void
+  + saveAction(): void
+}
+
+' 控制器层
+class StudentController {
+  - model: StudentModel
+  - mainView: MainView
+  - addStudentView: AddStudentView
+  - mainFrame: JFrame
+  + showMainView(): void
+  + showAddEditView(String): void
+  + handleSaveStudent(String, String, int, String, String, String, boolean): boolean
+  + handleDeleteStudent(String): boolean
+  + getStudentPhotoPath(String): String
+}
+
+' 启动类
+class App {
+  + main(String[]): void
+}
+
+' 关系定义
+StudentModel "1" *-- "0..*" Student: 包含
+StudentController "1" --> "1" StudentModel: 依赖
+StudentController "1" --> "1" MainView: 控制
+StudentController "1" --> "1" AddStudentView: 控制
+MainView "1" --> "1" StudentController: 回调
+AddStudentView "1" --> "1" StudentController: 回调
+App "1" --> "1" StudentController: 初始化
+App "1" --> "1" StudentModel: 初始化
+App "1" --> "1" MainView: 初始化
+App "1" --> "1" AddStudentView: 初始化
+
+@enduml

@@ -13,7 +13,7 @@ public class StudentController {
     private final StudentModel model;
     private MainView mainView;
     private AddStudentView addStudentView;
-    private JFrame mainFrame; // 主窗口引用，用于界面切换
+    private final JFrame mainFrame; // 主窗口引用，用于界面切换
 
     public StudentController(StudentModel model, JFrame mainFrame) {
         this.model = model;

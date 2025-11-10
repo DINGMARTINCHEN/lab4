@@ -1,0 +1,25 @@
+@startuml
+package "应用启动" {
+  [App] --> [StudentController] : 初始化 / 注入
+}
+
+package "控制与业务" {
+  [StudentController] --> [StudentModel] : 调用业务方法
+  [StudentController] --> [MainView] : 更新UI / 切换视图
+  [StudentController] --> [AddStudentView] : 更新UI / 切换视图
+}
+
+package "视图 (Swing)" {
+  [MainView] --> [StudentController] : 事件委托
+  [AddStudentView] --> [StudentController] : 事件委托
+}
+
+package "资源" {
+  [photo/profile files]
+  [StudentModel] ..> [photo/profile files] : 存储路径引用
+}
+
+note right of App
+  启动流程：App -> 创建Model, Controller, Views -> controller.start()
+end note
+@enduml

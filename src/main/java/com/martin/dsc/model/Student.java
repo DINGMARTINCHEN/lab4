@@ -4,7 +4,7 @@ import java.io.Serializable;
 
 // 实体类，实现Serializable以便未来可存储
 public class Student implements Serializable {
-    private String studentId; // 学号 (作为唯一标识)
+    private final String studentId; // 学号 (作为唯一标识)
     private String name;      // 姓名
     private int age;          // 年龄
     private String major;     // 专业

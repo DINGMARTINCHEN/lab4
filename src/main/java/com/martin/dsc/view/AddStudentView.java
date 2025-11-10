@@ -8,8 +8,8 @@ import java.awt.*;
 
 public class AddStudentView extends JPanel {
     private final StudentController controller;
-    private JTextField idField, nameField, ageField, majorField, photoPathField, profilePathField;
-    private JButton saveButton, backButton;
+    private final JTextField idField, nameField, ageField, majorField, photoPathField, profilePathField;
+    private final JButton saveButton, backButton;
     private boolean isNewStudent = true; // 标志是添加还是修改
 
     public AddStudentView(StudentController controller) {
@@ -65,8 +65,8 @@ public class AddStudentView extends JPanel {
             nameField.setText("");
             ageField.setText("");
             majorField.setText("");
-            photoPathField.setText("D:/photo/default.jpg"); // 默认路径
-            profilePathField.setText("D:/profile/default.txt"); // 默认路径
+            photoPathField.setText("src/main/java/com/martin/dsc/photo/<学号>.jpg");
+            profilePathField.setText("src/main/java/com/martin/dsc/profile/<学号>.txt");
         } else {
             // 修改模式
             isNewStudent = false;

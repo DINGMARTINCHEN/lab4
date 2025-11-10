@@ -11,7 +11,7 @@ public class StudentModel {
 
     // 模拟数据初始化
     public StudentModel() {
-        students.add(new Student("23090200150", "丁士程", 20, "软件工程", "src/main/java/com/martin/dsc/photo/dsc.jpg", "src/main/java/com/martin/dsc/profile/dsc.txt"));
+        students.add(new Student("23090200150", "丁士程", 20, "软件工程", "src/main/java/com/martin/dsc/photo/23090200150.jpg", "src/main/java/com/martin/dsc/profile/23090200150.txt"));
     }
 
     // 1. 添加学生信息

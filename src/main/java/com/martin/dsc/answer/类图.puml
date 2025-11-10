@@ -1,0 +1,75 @@
+@startuml
+package demo {
+  class Student {
+    -String studentId
+    -String name
+    -int age
+    -String major
+    -String photoPath
+    -String profilePath
+    +getStudentId()
+    +getName()
+    +getAge()
+    +getMajor()
+    +getPhotoPath()
+    +getProfilePath()
+    +setName()
+    +setAge()
+    +setMajor()
+    +setPhotoPath()
+    +setProfilePath()
+  }
+
+  class StudentModel {
+    -List<Student> students
+    +StudentModel()
+    +boolean addStudent(Student)
+    +List<Student> getAllStudents()
+    +Optional<Student> getStudentById(String)
+    +boolean deleteStudent(String)
+    +boolean updateStudent(String, String, int, String, String, String)
+  }
+
+  class StudentController {
+    -StudentModel model
+    -MainView mainView
+    -AddStudentView addStudentView
+    -JFrame mainFrame
+    +StudentController(StudentModel, JFrame)
+    +void start()
+    +void showMainView()
+    +void showAddEditView(String)
+    +boolean handleSaveStudent(...)
+    +boolean handleDeleteStudent(String)
+    +List<Student> getStudents()
+    +Optional<Student> getStudentById(String)
+  }
+
+  class MainView {
+    -StudentController controller
+    -JTable studentTable
+    -DefaultTableModel tableModel
+    +MainView(StudentController)
+    +void updateStudentList(List<Student>)
+  }
+
+  class AddStudentView {
+    -StudentController controller
+    -JTextField idField, nameField, ageField, majorField, photoPathField, profilePathField
+    +AddStudentView(StudentController)
+    +void setStudentData(Student)
+  }
+
+  class App {
+    +static void main(String[] args)
+  }
+
+  StudentModel "1" *-- "0..*" Student : manages
+  StudentController --> StudentModel
+  StudentController --> MainView
+  StudentController --> AddStudentView
+  MainView --> StudentController
+  AddStudentView --> StudentController
+  App --> StudentController
+}
+@enduml
